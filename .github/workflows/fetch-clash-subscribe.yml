@@ -30,16 +30,17 @@ jobs:
           while true; do
             echo "=== Check #$counter at $(date '+%Y-%m-%d %H:%M:%S') ==="
             
-            # ===== 修复：使用 GITHUB_TOKEN 认证，提升 API 速率限制 =====
+            ###########################
+            # 原有 tolinkshare2 逻辑 不变
+            ###########################
             API_RESPONSE=$(curl -sL \
               -H "Accept: application/vnd.github.v3+json" \
               -H "User-Agent: GitHub-Actions-Bot" \
               -H "Authorization: Bearer $GITHUB_TOKEN" \
               "https://api.github.com/repos/tolinkshare2/tolinkshare2.github.io/commits?path=README.md&page=1&per_page=1")
             
-            # ===== 修复：校验 API 响应是否为数组，避免 jq 报错 =====
             if ! echo "$API_RESPONSE" | jq -e 'type == "array"' >/dev/null 2>&1; then
-              echo "ERROR: GitHub API did not return an array. Response:"
+              echo "ERROR: tolinkshare2 API did not return an array. Response:"
               echo "$API_RESPONSE"
               echo "Will retry in 5 min"
               sleep 300
@@ -50,7 +51,7 @@ jobs:
             LATEST_SHA=$(echo "$API_RESPONSE" | jq -r '.[0].sha // empty')
             
             if [ -z "$LATEST_SHA" ] || [ "$LATEST_SHA" = "null" ]; then
-              echo "ERROR: Failed to fetch SHA, API response:"
+              echo "ERROR: Failed to fetch tolinkshare2 SHA, API response:"
               echo "$API_RESPONSE"
               echo "Will retry in 5 min"
               sleep 300
@@ -58,74 +59,114 @@ jobs:
               continue
             fi
             
-            echo "Latest SHA: $LATEST_SHA"
+            echo "tolinkshare2 Latest SHA: $LATEST_SHA"
             
             if [ -f .last_commit_sha ]; then
               LAST_SHA=$(cat .last_commit_sha)
-              echo "Last SHA: $LAST_SHA"
+              echo "tolinkshare2 Last SHA: $LAST_SHA"
             else
               LAST_SHA=""
-              echo "No previous SHA found"
+              echo "No previous tolinkshare2 SHA found"
             fi
             
-            if [ "$LAST_SHA" = "$LATEST_SHA" ]; then
-              echo "No change detected."
-            else
-              echo "Change detected! Fetching new subscribe link..."
+            if [ "$LAST_SHA" != "$LATEST_SHA" ]; then
+              echo "tolinkshare2 Change detected! Fetching new subscribe link..."
               
               curl -sL "https://github.com/tolinkshare2/tolinkshare2.github.io" -o page.html
               SUBSCRIBE_URL=$(grep -oP 'https://[a-zA-Z0-9]+\.tosslk\.xyz/[a-zA-Z0-9]+' page.html | head -1)
               
-              if [ -z "$SUBSCRIBE_URL" ]; then
-                echo "ERROR: Subscribe URL not found, will retry in 5 min"
-                sleep 300
-                counter=$((counter + 1))
-                continue
-              fi
-              
-              echo "Subscribe URL: $SUBSCRIBE_URL"
-              
-              curl -sL \
-                -A "clash-verge/v2.5.2" \
-                -H "Accept: application/yaml, text/yaml, */*" \
-                --max-time 30 \
-                "$SUBSCRIBE_URL" -o subscribe_content.yaml
-              
-              if grep -q "节点加速器\|已停止维护\|官方网站\|更换下载" subscribe_content.yaml; then
-                echo "ERROR: Got maintenance notice, will retry in 5 min"
-                cat subscribe_content.yaml
-                sleep 300
-                counter=$((counter + 1))
-                continue
-              fi
-              
-              if [ ! -s subscribe_content.yaml ]; then
-                echo "ERROR: Empty content, will retry in 5 min"
-                sleep 300
-                counter=$((counter + 1))
-                continue
-              fi
-              
-              echo "Content size: $(wc -c < subscribe_content.yaml) bytes"
-              
-              mkdir -p tosslk
-              cp subscribe_content.yaml tosslk/tosslk
-              echo "$LATEST_SHA" > .last_commit_sha
-              
-              git config user.name "GitHub Actions Bot"
-              git config user.email "actions@github.com"
-              git add tosslk/ .last_commit_sha
-              
-              if ! git diff --cached --quiet; then
-                git commit -m "Update Clash subscribe [$(date '+%Y-%m-%d %H:%M:%S')] - Source: $SUBSCRIBE_URL"
-                git pull --rebase origin main || true
-                git push
-                echo "Pushed successfully!"
+              if [ -n "$SUBSCRIBE_URL" ]; then
+                echo "tolinkshare2 Subscribe URL: $SUBSCRIBE_URL"
+                
+                curl -sL \
+                  -A "clash-verge/v2.5.2" \
+                  -H "Accept: application/yaml, text/yaml, */*" \
+                  --max-time 30 \
+                  "$SUBSCRIBE_URL" -o subscribe_content.yaml
+                
+                if [ -s subscribe_content.yaml ] && ! grep -q "节点加速器\|已停止维护\|官方网站\|更换下载" subscribe_content.yaml; then
+                  echo "tolinkshare2 Content size: $(wc -c < subscribe_content.yaml) bytes"
+                  mkdir -p tosslk
+                  cp subscribe_content.yaml tosslk/tosslk
+                  echo "$LATEST_SHA" > .last_commit_sha
+                else
+                  echo "ERROR: tolinkshare2 invalid or maintenance content"
+                fi
               else
-                echo "No file changes to commit"
+                echo "ERROR: tolinkshare2 Subscribe URL not found"
+              fi
+            else
+              echo "tolinkshare2 No change detected."
+            fi
+
+            ###########################
+            # 新增 abshare 抓取逻辑
+            ###########################
+            echo "---- Start check abshare ----"
+            AB_API_RESPONSE=$(curl -sL \
+              -H "Accept: application/vnd.github.v3+json" \
+              -H "User-Agent: GitHub-Actions-Bot" \
+              -H "Authorization: Bearer $GITHUB_TOKEN" \
+              "https://api.github.com/repos/abshare/abshare.github.io/commits?path=README.md&page=1&per_page=1")
+            
+            if ! echo "$AB_API_RESPONSE" | jq -e 'type == "array"' >/dev/null 2>&1; then
+              echo "ERROR: abshare API did not return an array"
+            else
+              AB_LATEST_SHA=$(echo "$AB_API_RESPONSE" | jq -r '.[0].sha // empty')
+              if [ -n "$AB_LATEST_SHA" ] && [ "$AB_LATEST_SHA" != "null" ]; then
+                echo "abshare Latest SHA: $AB_LATEST_SHA"
+                if [ -f .last_abshare_sha ]; then
+                  AB_LAST_SHA=$(cat .last_abshare_sha)
+                else
+                  AB_LAST_SHA=""
+                fi
+                if [ "$AB_LAST_SHA" != "$AB_LATEST_SHA" ]; then
+                  echo "abshare Change detected, fetching..."
+                  curl -sL "https://github.com/abshare/abshare.github.io" -o ab_page.html
+                  AB_SUB_URL=$(grep -oP 'https://[a-zA-Z0-9]+\.absslk\.xyz/[a-zA-Z0-9]+' ab_page.html | head -1)
+                  if [ -n "$AB_SUB_URL" ]; then
+                    echo "abshare Subscribe URL: $AB_SUB_URL"
+                    curl -sL \
+                      -A "clash-verge/v2.5.2" \
+                      -H "Accept: application/yaml, text/yaml, */*" \
+                      --max-time 30 \
+                      "$AB_SUB_URL" -o ab_sub_content.yaml
+                    
+                    if [ -s ab_sub_content.yaml ] && ! grep -q "节点加速器\|已停止维护\|官方网站\|更换下载" ab_sub_content.yaml; then
+                      echo "abshare Content size: $(wc -c < ab_sub_content.yaml) bytes"
+                      mkdir -p abshare
+                      cp ab_sub_content.yaml abshare/abshare
+                      echo "$AB_LATEST_SHA" > .last_abshare_sha
+                    else
+                      echo "ERROR: abshare content empty or maintenance notice"
+                    fi
+                  else
+                    echo "ERROR: abshare link not matched"
+                  fi
+                else
+                  echo "abshare No change detected."
+                fi
+              else
+                echo "ERROR: get abshare SHA failed"
               fi
             fi
+
+            ###########################
+            # 统一提交（有变更才提交）
+            ###########################
+            git config user.name "GitHub Actions Bot"
+            git config user.email "actions@github.com"
+            git add tosslk/ abshare/ .last_commit_sha .last_abshare_sha
             
+            if ! git diff --cached --quiet; then
+              git commit -m "Update Clash subscribe [$(date '+%Y-%m-%d %H:%M:%S')]"
+              git pull --rebase origin main || true
+              git push
+              echo "Pushed successfully!"
+            else
+              echo "No file changes to commit"
+            fi
+
             echo "Waiting 5 minutes before next check..."
             sleep 300
             counter=$((counter + 1))
