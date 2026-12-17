@@ -9,8 +9,8 @@ http-opts:
 proxy-providers:
   ALL-NET:
     type: http
-    path: ./ProxySet/dtqy/dt_net_ea1ad662bdf531c7d5d89176f6e12de1.yaml
-    url: "http://blue2sea.com/clash/proxies/f1a2d15751eca5187e519bce595f7992?ua=clash-verge/v2.5.1"
+    path: ./ProxySet/dtqy/dt_net_3effcba542eabc15664694ab635b07aa.yaml
+    url: "http://blue2sea.com/clash/proxies/67a3ed1379acaeb25f89781bb2010023?ua=clash-verge/v2.5.1"
     interval: 150
     filter: ''
     health-check:
