@@ -1,333 +1,79 @@
-mixed-port: 7890
-allow-lan: false
-mode: Rule
-log-level: error
-external-controller: 127.0.0.1:60000
-http-opts:
-  timeout: 150000
-
-proxy-providers:
-  ALL-NET:
-    type: http
-    path: ./ProxySet/dtqy/dt_net_135a4c5903c6278a7d316bd14184d2cd.yaml
-    url: "http://blue2sea.com/clash/proxies/addf88e3bd087c5a278bac394ffff26b?ua=clash-verge/v2.5.1"
-    interval: 150
-    filter: ''
-    health-check:
-      enable: true
-      url: https://cp.cloudflare.com/generate_204
-      interval: 120
-
-proxy-groups:
-  - name: 全部节点丨blue2sea.com
-    type: select
-    url: https://cp.cloudflare.com/generate_204
-    interval: 60
-    proxies:
-      - 综合AI自动
-      - ChatGPT优选
-      - Gemini优选
-    use:
-      - ALL-NET
-
-  # 开始
-  - name: 严选丨流量倍率0.3
-    type: url-test
-    filter: "_0.*$"
-    use:
-      - ALL-NET
-    url: http://www.gstatic.com/generate_204
-    interval: 60
-    hidden: true
-
-  - name: 精选丨流量倍率0.5
-    type: url-test
-    filter: "_0.*$"
-    use:
-      - ALL-NET
-    url: http://www.gstatic.com/generate_204
-    interval: 60
-    hidden: true
-
-  - name: 专线丨流量倍率2
-    type: url-test
-    filter: "_ad.*$"
-    use:
-      - ALL-NET
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    hidden: true
-
-  - name: 🎬 超清多媒体丨大数据加速
-    type: load-balance
-    proxies:
-      - 严选丨流量倍率0.3
-      - 精选丨流量倍率0.5
-      - 专线丨流量倍率2
-      - 精选丨流量倍率0.5
-      - 严选丨流量倍率0.3
-    strategy: round-robin
-    url: http://www.gstatic.com/generate_204
-    interval: 30
-    hidden: true
-    filter: '^(?!.*(_31)).*$'
-
-  # 结束
-
-  - name: 综合AI自动
-    type: url-test
-    url: https://cp.cloudflare.com/generate_204
-    interval: 60
-    use:
-      - ALL-NET
-    filter: '^(?!.*(HK|TW|_0)).*$'
-    hidden: true
-
-  - name: ChatGPT优选
-    type: url-test
-    url: https://cp.cloudflare.com/generate_204
-    interval: 60
-    use:
-      - ALL-NET
-    filter: '^(?!.*(HK|TW|_0)).*$'
-    hidden: true
-
-  - name: Gemini优选
-    type: url-test
-    url: https://cp.cloudflare.com/generate_204
-    interval: 60
-    use:
-      - ALL-NET
-    filter: '^(?!.*(HK|TW|_0)).*$'
-    hidden: true
-
-  - name: Netflix
-    type: select
-    url: https://cp.cloudflare.com/generate_204
-    interval: 60
-    proxies:
-      - 全部节点丨blue2sea.com
-    use:
-      - ALL-NET
-    hidden: true
-
-  - name: PROXY
-    type: url-test
-    url: https://cp.cloudflare.com/generate_204
-    interval: 60
-    use:
-      - ALL-NET
-    hidden: true
-
-rule-providers:
-  aiagent:
-    type: http
-    behavior: domain
-    url: "http://blue2sea.com/downloads/clash-rules/aiagent.txt"
-    path: ./RuleSet/aiagent.yaml
-    interval: 86400
-
-  reject1:
-    type: http
-    behavior: domain
-    url: "http://blue2sea.com/downloads/clash-rules/reject1.txt"
-    path: ./RuleSet/reject1.yaml
-    interval: 86400
-
-  reject2:
-    type: http
-    behavior: domain
-    url: "http://blue2sea.com/downloads/clash-rules/reject2.txt"
-    path: ./RuleSet/reject2.yaml
-    interval: 86400
-
-  google:
-    type: http
-    behavior: domain
-    url: "http://blue2sea.com/downloads/clash-rules/google.txt"
-    path: ./RuleSet/google.yaml
-    interval: 86400
-
-  proxy:
-    type: http
-    behavior: domain
-    url: "http://blue2sea.com/downloads/clash-rules/proxy.txt"
-    path: ./RuleSet/proxy.yaml
-    interval: 86400
-
-  direct1:
-    type: http
-    behavior: domain
-    url: "http://blue2sea.com/downloads/clash-rules/direct1.txt"
-    path: ./RuleSet/direct1.yaml
-    interval: 86400
-
-  direct2:
-    type: http
-    behavior: domain
-    url: "http://blue2sea.com/downloads/clash-rules/direct2.txt"
-    path: ./RuleSet/direct2.yaml
-    interval: 86400
-
-  private:
-    type: http
-    behavior: domain
-    url: "http://blue2sea.com/downloads/clash-rules/private.txt"
-    path: ./RuleSet/private.yaml
-    interval: 86400
-
-  gfw:
-    type: http
-    behavior: domain
-    url: "http://blue2sea.com/downloads/clash-rules/gfw.txt"
-    path: ./RuleSet/gfw.yaml
-    interval: 86400
-
-  tld-not-cn:
-    type: http
-    behavior: domain
-    url: "http://blue2sea.com/downloads/clash-rules/tld-not-cn.txt"
-    path: ./RuleSet/tld-not-cn.yaml
-    interval: 86400
-
-  telegramcidr:
-    type: http
-    behavior: ipcidr
-    url: "http://blue2sea.com/downloads/clash-rules/telegramcidr.txt"
-    path: ./RuleSet/telegramcidr.yaml
-    interval: 86400
-
-  cncidr:
-    type: http
-    behavior: ipcidr
-    url: "http://blue2sea.com/downloads/clash-rules/cncidr.txt"
-    path: ./RuleSet/cncidr.yaml
-    interval: 86400
-
-  lancidr:
-    type: http
-    behavior: ipcidr
-    url: "http://blue2sea.com/downloads/clash-rules/lancidr.txt"
-    path: ./RuleSet/lancidr.yaml
-    interval: 86400
-
-rules:
-  - DOMAIN-SUFFIX,huggingface.co,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,hf.co,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,hf-mirror.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,ollama.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,ollama.ai,🎬 超清多媒体丨大数据加速
-  - DOMAIN-KEYWORD,github-cloud,🎬 超清多媒体丨大数据加速
-  - DOMAIN-KEYWORD,github-production,🎬 超清多媒体丨大数据加速
-
-  - DOMAIN-KEYWORD,youtube,🎬 超清多媒体丨大数据加速
-  - DOMAIN,://googleapis.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN,://ggpht.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,googlevideo.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,gvt2.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,withyoutube.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,youtu.be,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,youtube-nocookie.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,youtube.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,youtubeeducation.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,youtubegaming.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,youtubekids.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,yt.be,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,ytimg.com,🎬 超清多媒体丨大数据加速
-
-  - DOMAIN-KEYWORD,netflixdnstest,Netflix
-  - DOMAIN,netflix.com.edgesuite.net,Netflix
-  - DOMAIN-SUFFIX,fast.com,Netflix
-  - DOMAIN-SUFFIX,netflix.com,Netflix
-  - DOMAIN-SUFFIX,netflix.net,Netflix
-  - DOMAIN-SUFFIX,netflixdnstest0.com,Netflix
-  - DOMAIN-SUFFIX,netflixdnstest1.com,Netflix
-  - DOMAIN-SUFFIX,netflixdnstest2.com,Netflix
-  - DOMAIN-SUFFIX,netflixdnstest3.com,Netflix
-  - DOMAIN-SUFFIX,netflixdnstest4.com,Netflix
-  - DOMAIN-SUFFIX,netflixdnstest5.com,Netflix
-  - DOMAIN-SUFFIX,netflixdnstest6.com,Netflix
-  - DOMAIN-SUFFIX,netflixdnstest7.com,Netflix
-  - DOMAIN-SUFFIX,netflixdnstest8.com,Netflix
-  - DOMAIN-SUFFIX,netflixdnstest9.com,Netflix
-  - DOMAIN-SUFFIX,nflxext.com,Netflix
-  - DOMAIN-SUFFIX,nflximg.com,Netflix
-  - DOMAIN-SUFFIX,nflximg.net,Netflix
-  - DOMAIN-SUFFIX,nflxso.net,Netflix
-  - DOMAIN-SUFFIX,nflxvideo.net,Netflix
-
-  - DOMAIN-SUFFIX,disneyplus.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,bamgrid.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN-KEYWORD,tiktok,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,byteoversea.com,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,twitch.tv,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,ttvnw\.net,🎬 超清多媒体丨大数据加速
-  - DOMAIN-SUFFIX,hdslb.com,🎬 超清多媒体丨大数据加速
-
-  - IP-CIDR,8.41.4.0/24,Netflix,no-resolve
-  - IP-CIDR,23.246.0.0/18,Netflix,no-resolve
-  - IP-CIDR,37.77.184.0/21,Netflix,no-resolve
-  - IP-CIDR,38.72.126.0/24,Netflix,no-resolve
-  - IP-CIDR,45.57.0.0/17,Netflix,no-resolve
-  - IP-CIDR,64.120.128.0/17,Netflix,no-resolve
-  - IP-CIDR,66.197.128.0/17,Netflix,no-resolve
-  - IP-CIDR,69.53.224.0/19,Netflix,no-resolve
-  - IP-CIDR,103.87.204.0/22,Netflix,no-resolve
-  - IP-CIDR,108.175.32.0/20,Netflix,no-resolve
-  - IP-CIDR,185.2.220.0/22,Netflix,no-resolve
-  - IP-CIDR,185.9.188.0/22,Netflix,no-resolve
-  - IP-CIDR,192.173.64.0/18,Netflix,no-resolve
-  - IP-CIDR,198.38.96.0/19,Netflix,no-resolve
-  - IP-CIDR,198.45.48.0/20,Netflix,no-resolve
-  - IP-CIDR,207.45.72.0/22,Netflix,no-resolve
-  - IP-CIDR,208.75.76.0/22,Netflix,no-resolve
-
-  - PROCESS-NAME,v2ray,DIRECT
-  - PROCESS-NAME,xray,DIRECT
-  - PROCESS-NAME,naive,DIRECT
-  - PROCESS-NAME,trojan,DIRECT
-  - PROCESS-NAME,trojan-go,DIRECT
-  - PROCESS-NAME,ss-local,DIRECT
-  - PROCESS-NAME,privoxy,DIRECT
-  - PROCESS-NAME,leaf,DIRECT
-  - PROCESS-NAME,v2ray.exe,DIRECT
-  - PROCESS-NAME,xray.exe,DIRECT
-  - PROCESS-NAME,naive.exe,DIRECT
-  - PROCESS-NAME,trojan.exe,DIRECT
-  - PROCESS-NAME,trojan-go.exe,DIRECT
-  - PROCESS-NAME,ss-local.exe,DIRECT
-  - PROCESS-NAME,privoxy.exe,DIRECT
-  - PROCESS-NAME,leaf.exe,DIRECT
-  - PROCESS-NAME,Surge,DIRECT
-  - PROCESS-NAME,Surge 2,DIRECT
-  - PROCESS-NAME,Surge 3,DIRECT
-  - PROCESS-NAME,Surge 4,DIRECT
-  - PROCESS-NAME,Surge%202,DIRECT
-  - PROCESS-NAME,Surge%203,DIRECT
-  - PROCESS-NAME,Surge%204,DIRECT
-  - PROCESS-NAME,Thunder,DIRECT
-  - PROCESS-NAME,DownloadService,DIRECT
-  - PROCESS-NAME,qBittorrent,DIRECT
-  - PROCESS-NAME,Transmission,DIRECT
-  - PROCESS-NAME,fdm,DIRECT
-  - PROCESS-NAME,aria2c,DIRECT
-  - PROCESS-NAME,Folx,DIRECT
-  - PROCESS-NAME,NetTransport,DIRECT
-  - PROCESS-NAME,uTorrent,DIRECT
-
-  - RULE-SET,aiagent,全部节点丨blue2sea.com
-  - RULE-SET,private,DIRECT
-  - RULE-SET,reject1,REJECT
-  - RULE-SET,reject2,REJECT
-  - RULE-SET,direct1,DIRECT
-  - RULE-SET,direct2,DIRECT
-  - RULE-SET,google,PROXY
-  - RULE-SET,proxy,PROXY
-  - RULE-SET,gfw,PROXY
-  - RULE-SET,tld-not-cn,PROXY
-  - RULE-SET,lancidr,DIRECT
-  - RULE-SET,cncidr,DIRECT
-  - RULE-SET,telegramcidr,全部节点丨blue2sea.com
-  - GEOIP,lan,DIRECT
-  - GEOIP,cn,DIRECT
-  - MATCH,PROXY
+proxies:
+- alterId: 0
+  cipher: auto
+  name: '📌 流量: 已用:0.03GB | 剩余:99.97GB/共100.0GB'
+  network: ws
+  port: 443
+  server: guanwang.awsno.com
+  servername: guanwang.awsno.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  ws-opts:
+    headers:
+      Host: guanwang.awsno.com
+    path: /hls/cctv5phd.m3u8
+- alterId: 0
+  cipher: auto
+  name: '⏰ 到期: 2027-01-02'
+  network: ws
+  port: 443
+  server: guanwang.awsno.com
+  servername: guanwang.awsno.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  ws-opts:
+    headers:
+      Host: guanwang.awsno.com
+    path: /hls/cctv5phd.m3u8
+- alterId: 0
+  cipher: auto
+  name: UnitedStates美国US©b21f_06
+  network: ws
+  port: 443
+  server: guanwang.awsno.com
+  servername: guanwang.awsno.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  ws-opts:
+    headers:
+      Host: guanwang.awsno.com
+    path: /hls/cctv5phd.m3u8
+- cipher: chacha20-ietf-poly1305
+  country: 🇳🇱NL
+  name: Netherlands荷兰NL©ce6d_04
+  password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
+  port: 443
+  server: a-3f5364904830.cuivert.ir
+  type: ss
+- cipher: chacha20-ietf-poly1305
+  name: ©f19f_06
+  password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
+  port: 443
+  server: 130.78.27.172
+  type: ss
+  udp: true
+- fp: chrome
+  headerType: none
+  name: ©3fc0_0f
+  network: ws
+  port: 7443
+  security: tls
+  server: 201.24.113.15
+  servername: rockdash113.argonaft2.online
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+  ws-opts:
+    headers:
+      Host: rockdash113.argonaft2.online
+    path: /api
