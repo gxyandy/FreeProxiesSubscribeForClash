@@ -1,51 +1,100 @@
 proxies:
-- cipher: 2022-blake3-chacha20-poly1305
-  name: '📌 流量: 已用:0.02GB | 剩余:99.98GB/共100.0GB'
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  port: 443
-  server: 8.211.49.18
+- cipher: chacha20-ietf-poly1305
+  name: '📌 流量: 已用:0.03GB | 剩余:99.97GB/共100.0GB'
+  password: YangAndGuo115214.
+  port: 6789
+  server: 114.55.105.182
   type: ss
   udp: true
-- cipher: 2022-blake3-chacha20-poly1305
+- cipher: chacha20-ietf-poly1305
   name: '⏰ 到期: 2027-01-03'
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  port: 443
-  server: 8.211.49.18
+  password: YangAndGuo115214.
+  port: 6789
+  server: 114.55.105.182
   type: ss
   udp: true
-- cipher: 2022-blake3-chacha20-poly1305
-  name: ©cf9a_07
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  port: 443
-  server: 8.211.49.18
+- cipher: chacha20-ietf-poly1305
+  name: ©26f3_08
+  password: YangAndGuo115214.
+  port: 6789
+  server: 114.55.105.182
   type: ss
   udp: true
-- alterId: '0'
+- alterId: 0
   cipher: auto
-  name: ©b68f_06
-  network: tcp
-  port: 11371
-  server: 82.23.165.33
-  servername: xmfhlpy.com
-  skip-cert-verify: false
+  name: UnitedStates美国US©14e6_06
+  network: ws
+  port: 443
+  server: 172.67.190.164
+  servername: guanwang.awsno.com
+  skip-cert-verify: true
   tls: true
   type: vmess
   udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-- alterId: '0'
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  ws-opts:
+    headers:
+      Host: guanwang.awsno.com
+    path: /hls/cctv5phd.m3u8
+- alterId: 0
   cipher: auto
-  name: ©e994_06
-  network: tcp
-  port: 1270
-  server: 82.22.99.17
-  servername: xmfhlpy.com
-  skip-cert-verify: false
+  name: UnitedStates美国US©b21f_06
+  network: ws
+  port: 443
+  server: guanwang.awsno.com
+  servername: guanwang.awsno.com
+  skip-cert-verify: true
   tls: true
   type: vmess
   udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  ws-opts:
+    headers:
+      Host: guanwang.awsno.com
+    path: /hls/cctv5phd.m3u8
+- cipher: aes-256-gcm
+  name: ©e83e_0b
+  password: rkNqU6U3TSbqsET81+XXz2omLJrPEStpZrO4+waMn2c=
+  port: 8388
+  server: 169.58.46.72
+  type: ss
+  udp: true
+- alpn:
+  - http/1.1
+  encryption: none
+  fp: chrome
+  insecure: '0'
+  name: ©5939_0f
+  network: ws
+  port: 443
+  security: tls
+  server: adheres-scruple.quick-cdn.net
+  servername: adheres-scruple.quick-cdn.net
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+  ws-opts:
+    headers:
+      Host: adheres-scruple.quick-cdn.net
+    path: /ws
+- encryption: none
+  fp: chrome
+  insecure: '0'
+  name: ©09a3_0f
+  network: ws
+  port: 443
+  security: tls
+  server: imaginary-warren.video-streams.org
+  servername: imaginary-warren.video-streams.org
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+  ws-opts:
+    headers:
+      Host: imaginary-warren.video-streams.org
+    path: /ws
 - fp: chrome
   headerType: none
   name: ©3fc0_0f
@@ -63,48 +112,9 @@ proxies:
       Host: rockdash113.argonaft2.online
     path: /api
 - cipher: 2022-blake3-chacha20-poly1305
-  name: ©f70f_07
+  name: ©39de_07
   password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
   port: 443
   server: 47.87.185.136
-  type: ss
-  udp: true
-- alterId: 0
-  cipher: auto
-  name: UnitedStates美国US©b21f_06
-  network: ws
-  port: 443
-  server: guanwang.awsno.com
-  servername: guanwang.awsno.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  ws-opts:
-    headers:
-      Host: guanwang.awsno.com
-    path: /hls/cctv5phd.m3u8
-- alterId: 0
-  cipher: auto
-  name: UnitedStates美国US©14e6_06
-  network: ws
-  port: 443
-  server: 172.67.190.164
-  servername: guanwang.awsno.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  ws-opts:
-    headers:
-      Host: guanwang.awsno.com
-    path: /hls/cctv5phd.m3u8
-- cipher: chacha20-ietf-poly1305
-  name: ©26f3_08
-  password: YangAndGuo115214.
-  port: 6789
-  server: 114.55.105.182
   type: ss
   udp: true
