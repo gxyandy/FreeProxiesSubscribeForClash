@@ -1,23 +1,30 @@
 proxies:
-- cipher: chacha20-ietf-poly1305
+- cipher: aes-256-gcm
   name: '📌 流量: 已用:0.03GB | 剩余:99.97GB/共100.0GB'
-  password: YangAndGuo115214.
-  port: 6789
-  server: 114.55.105.182
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 169.197.141.99
+  type: ss
+  udp: true
+- cipher: aes-256-gcm
+  name: '⏰ 到期: 2027-01-04'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 169.197.141.99
+  type: ss
+  udp: true
+- cipher: aes-256-gcm
+  name: ©9180_09
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 169.197.141.99
   type: ss
   udp: true
 - cipher: chacha20-ietf-poly1305
-  name: '⏰ 到期: 2027-01-03'
-  password: YangAndGuo115214.
-  port: 6789
-  server: 114.55.105.182
-  type: ss
-  udp: true
-- cipher: chacha20-ietf-poly1305
-  name: ©26f3_08
-  password: YangAndGuo115214.
-  port: 6789
-  server: 114.55.105.182
+  name: UnitedStates美国US©85dc_06
+  password: 4sIdEb9TScUFhlEu3Dg-R99pqkcJ-iOVwp6tWffVkQc
+  port: 443
+  server: 186.244.210.86
   type: ss
   udp: true
 - alterId: 0
@@ -52,19 +59,64 @@ proxies:
     headers:
       Host: guanwang.awsno.com
     path: /hls/cctv5phd.m3u8
+- alterId: 0
+  cipher: auto
+  name: UnitedStates美国US©5e9a_06
+  network: tcp
+  port: 443
+  server: 154.217.247.22
+  tls: false
+  type: vmess
+  uuid: 4c4e7fd7-491a-446f-9c82-8ac4c1c74693
+- allowInsecure: '0'
+  encryption: none
+  fp: chrome
+  insecure: '0'
+  name: ©13a5_0d
+  network: ws
+  port: 2083
+  security: tls
+  server: 141.0.187.228
+  servername: speedtestmark.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  uuid: 71b9b927-f2bd-4443-bd61-85518410be69
+  ws-opts:
+    headers:
+      Host: ''
+    path: /vless-ws
 - cipher: aes-256-gcm
-  name: ©e83e_0b
-  password: rkNqU6U3TSbqsET81+XXz2omLJrPEStpZrO4+waMn2c=
-  port: 8388
-  server: 169.58.46.72
+  name: UnitedStates美国US©d141_06
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 95.173.217.120
   type: ss
-  udp: true
-- alpn:
+- allowInsecure: '0'
+  encryption: none
+  fp: chrome
+  insecure: '0'
+  name: ©9eed_0e
+  network: ws
+  port: 443
+  security: tls
+  server: joyfuller-altruists.quick-cdn.net
+  servername: joyfuller-altruists.quick-cdn.net
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+  ws-opts:
+    headers:
+      Host: joyfuller-altruists.quick-cdn.net
+    path: /ws
+- allowInsecure: '0'
+  alpn:
   - http/1.1
   encryption: none
   fp: chrome
   insecure: '0'
-  name: ©5939_0f
+  name: ©27a4_0e
   network: ws
   port: 443
   security: tls
@@ -95,9 +147,26 @@ proxies:
     headers:
       Host: imaginary-warren.video-streams.org
     path: /ws
-- fp: chrome
+- allowInsecure: '0'
+  alpn:
+  - http/1.1
+  encryption: none
+  flow: xtls-rprx-vision
+  fp: chrome
   headerType: none
-  name: ©3fc0_0f
+  insecure: '0'
+  name: ©08f4_0f
+  network: tcp
+  port: 443
+  security: tls
+  server: mainest.avecenturio.com
+  servername: tgemergency.avecenturio.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  uuid: b992a31d-b5ed-4df9-ba75-628ee095fa37
+- encryption: none
+  name: ©bd05_0d
   network: ws
   port: 7443
   security: tls
@@ -111,10 +180,41 @@ proxies:
     headers:
       Host: rockdash113.argonaft2.online
     path: /api
-- cipher: 2022-blake3-chacha20-poly1305
-  name: ©39de_07
-  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
-  port: 443
-  server: 47.87.185.136
+- cipher: aes-256-gcm
+  name: ©b2b6_0a
+  password: rkNqU6U3TSbqsET81+XXz2omLJrPEStpZrO4+waMn2c=
+  port: 8388
+  server: 169.58.46.72
   type: ss
   udp: true
+- encryption: none
+  name: ©f42f_0c
+  network: ws
+  port: 2052
+  security: none
+  server: eu02.123450908.xyz
+  servername: ''
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  ws-opts:
+    headers:
+      Host: eu02.123450908.xyz
+    path: /rain1226
+- allowInsecure: '0'
+  alpn:
+  - h2
+  encryption: mlkem768x25519plus.native.0rtt.5aFMniGkPGUo2jclhSpL1uI5_MaiQumT1JZkn0BcggTMXYFhtCpzeThk_JyLcNeZrlEBuuZ3OtWNcbKBfAmUzwd8aNWAJFDFUEOqzhMKXpS8K0l0yiFjnUq-8PpL43RC5WiHRUcR5caYMyybEdR4F-KIaMGsQHCFNRmy6hyYT_pTmQQcJhDHsWaA8Xa4LWJ072NUx8uPE4EU4DSnJ7aXOqQjPCKv1jlDM9wCU_Kf0bZoLmEc8YOkuQuEmADBAJift2kGVpp2snbE8QtyEfMJF1ICtSy1emi6UqyunXOsZYFV-dKjgRCdeyiwoMwzORZDdQFVrxbIt7LO3yFMU5RDRonLQ0pY_UVoc5R_KaE8JHWgObgGviCUhoEtUXOnNAsNV0d4vunCkvgzT0CwiBq1mlYW3nIlXgkMiJos6iN5qgPEL0cgwEd67eq2RnI9pBCZA_OCaENBLmlDlyWaLiFYuQgkKqlXawIz_0W32_wJgMpbEOer6KZRRWqc-2lVBKIdIexEIJeBkIAQRHo4_NJSfPGDRfmZLhWv5FOOOTYZ1sZq7RjJqEBw8Ko-MgWKgvcQuRtphiiqDcQSROoFGWh0EWKxoNPHTzQeiBVQAixRPXSHeLmnHzOM4QFq-tmDpMYx2fZ7hRqefxopaju9iiYR_FF0mkgHnfKH9id9VrBcdYguUVEyX1VINNdwk7YPghcKlvV60BAsLfOv7JyofMBT6psqsUKyUmSdCjaW3dhLbusSEiYYDnGBwoMNsVm6zsXARpSYMLPIYztHPGZi8xSHqTQZR-pyx3CHrhumiya-adkNRwIAW-Q9J7N9-ducilJoFUEazjgATNFfkSODBKudT4tU8UB7gDR5okwSYeWS2OOnMJczCiY_dptWoHOH1KGQHVCCYke2lBwWOJMppXLIqLYmUdYBR1V_vYPNVsQN1Kl_-LhRkOssGqTEERoKjtV0GaUTh7OwLrlYi9x6u2gZSDmgGZk9U-CoQ-ULkGK9VzpmjkmJkGpaYHakQkweNWQQW8Jx8DrLF1wV_adS39lyRiYlh5ExFTuNzOlEd8i4G5IW7rorT_AcvwGZvlY-zHKioKq1yARvVhgStMU3EZdxA-Ueg5eAkafIloC0Uax4QrycG9HE19l4iSUhepgAvBTH60lXpdAZgiVgA_JB_tRxiySg0yIcnRuKoyGngXF7P0N-aceN_dE8ryCQtrUpR1hTTgyZFdorGEHDgnvOJUrJ0eaUq-x5ZNkHzqTDXhIIvSy_4otzmmqj2piREgybMeRwt7wTIZuJ87wxhVR4BjVb0NkBALB10opvo8xYMBcgNdwyPTFP6YSX_JkFB3xkaazKYFdZc3oXQ5ZSGuAHDKom3alZhWlzxut1OhzLpokCIYJT5ltuL3oGd4GHBtTEp0laD-TNDdNtGDpjOnuZjflep5GnXJFMMcqHWUxPihGpnmaEGKMAllg790fNVfVlXLK_o_x3h-wIkcXHvttHmfWOngIYvttfhdxhMHlPQjLC33Jhj7tJjXhxkYQLptYMaiE213fl_HmLHlbnYAadAe6LdBIiaTrSSuvtS3AxByJZsO0
+  flow: xtls-rprx-vision
+  fp: chrome
+  headerType: none
+  insecure: '0'
+  name: ©964c_0e
+  network: tcp
+  port: 443
+  security: tls
+  server: 95.85.251.241
+  servername: fi.sk33t.lol
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  uuid: 8e45bf00-1479-42fc-93b4-2afea7940557
